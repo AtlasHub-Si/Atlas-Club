@@ -5,6 +5,19 @@
 club.atlashub.si {
 	encode gzip
 
+	# Portal 3D Living Core (Logo + Tubos Luminosos + Entrar no AtlasClub, sem voz)
+	handle /entrar {
+		root * /var/www/atlas-projects
+		rewrite * /PORTAL-ENTRADA-ATLASCLUB.html
+		file_server
+	}
+
+	# Central de Projetos Vivos (#01-#05), 8 Equipes e Radar AEI (53 Repos)
+	handle_path /projects/* {
+		root * /var/www/atlas-projects
+		file_server
+	}
+
 	handle /api/v1* {
 		reverse_proxy 127.0.0.1:1348
 	}
