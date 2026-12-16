@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { AtlasSectionHeader, AtlasCardFrame } from '@components/AtlasLiving/LivingCampus'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import GeneralWrapperStyled from '@components/Objects/StyledElements/Wrappers/GeneralWrapper'
@@ -74,6 +75,7 @@ function LibraryClient({ orgslug }: { orgslug: string }) {
     <FeatureGate feature="folders" orgslug={orgslug} context="public">
       <div className="w-full">
         <GeneralWrapperStyled>
+          <AtlasSectionHeader orgslug={orgslug} kind="library" />
           <div className="flex flex-col space-y-2 mb-2">
             <div className="flex items-center justify-between">
               <TypeOfContentTitle title={t('library.library')} type="cou" />
@@ -83,7 +85,7 @@ function LibraryClient({ orgslug }: { orgslug: string }) {
               {folders.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {folders.map((folder: any) => (
-                    <FolderCard key={folder.folder_uuid} folder={folder} orgslug={orgslug} />
+                    <AtlasCardFrame key={folder.folder_uuid} orgslug={orgslug}><FolderCard folder={folder} orgslug={orgslug} /></AtlasCardFrame>
                   ))}
                 </div>
               )}
@@ -91,7 +93,7 @@ function LibraryClient({ orgslug }: { orgslug: string }) {
               {rootItems.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 items-start">
                   {rootItems.map((item: any) => (
-                    <LibraryItemCard key={item.resource_uuid} item={item} orgslug={orgslug} />
+                    <AtlasCardFrame key={item.resource_uuid} orgslug={orgslug}><LibraryItemCard item={item} orgslug={orgslug} /></AtlasCardFrame>
                   ))}
                 </div>
               )}
