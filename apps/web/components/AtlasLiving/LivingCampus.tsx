@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, type ReactNode, type PointerEvent } from 'react'
+import { useId, useRef, type ReactNode, type PointerEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useTranslation } from 'react-i18next'
@@ -68,25 +68,6 @@ function resetLight(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.removeProperty('--atlas-y')
 }
 
-// Independent SVG composition; no third-party shader or component source.
-function FlowArt({ compact = false }: { compact?: boolean }) {
-  const id = useId()
-  const rim = id + '-rim'
-  const flow = id + '-flow'
-  return <svg className={compact ? styles.compactArt : styles.flowArt} viewBox="0 0 760 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id={rim} x1="0%" y1="80%" x2="100%" y2="0%"><stop stopColor="#10283e"/><stop offset=".38" stopColor="#58d9e4"/><stop offset=".68" stopColor="#2a64b7"/><stop offset="1" stopColor="#e6bc79"/></linearGradient>
-      <linearGradient id={flow}><stop stopColor="#e6bc79" stopOpacity="0"/><stop offset=".48" stopColor="#e6bc79"/><stop offset=".58" stopColor="#e1f9ff"/><stop offset="1" stopColor="#36bdd0" stopOpacity="0"/></linearGradient>
-    </defs>
-    {Array.from({length: 8}, (_, i) => <g key={i} transform={'translate(' + (i * 13 - 40) + ' ' + (i * 12 - 45) + ')'}>
-      <path d="M-90 390 C 78 26, 252 458, 421 239 S 668 9, 850 176" fill="none" stroke={'url(#'+rim+')'} strokeWidth={i % 3 === 0 ? 5 : 1.3} opacity={.26 + i * .055}/>
-      <path className={styles.energy} style={{animationDelay: '-' + i * 1.4 + 's'}} d="M-90 390 C 78 26, 252 458, 421 239 S 668 9, 850 176" fill="none" stroke={'url(#'+flow+')'} strokeWidth="2" strokeDasharray="60 680" pathLength="740"/>
-    </g>)}
-    <g fill="none" stroke="#a0d9ec" strokeOpacity=".23"><ellipse cx="463" cy="252" rx="178" ry="132" transform="rotate(-27 463 252)"/><ellipse cx="463" cy="252" rx="218" ry="159" transform="rotate(25 463 252)"/><circle cx="463" cy="252" r="188" strokeDasharray="2 9"/></g>
-    {Array.from({length:24},(_,i)=><circle key={i} cx={30+(i*149)%700} cy={30+(i*107)%460} r={i%6===0?2:1} fill={i%3===0?'#e6bc79':'#7dd8eb'} opacity=".56"/>)}
-  </svg>
-}
-
 function PortalArt({ variant }: { variant: number }) {
   const id = useId()
   const gradient = id + '-g'
@@ -108,27 +89,39 @@ function PortalArt({ variant }: { variant: number }) {
 
 export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
   const c = useCopy()
+  const rail = useRef<HTMLDivElement>(null)
+  const slide = (direction: number) => {
+    const el = rail.current
+    if (!el) return
+    el.scrollBy({ left: direction * Math.max(240, el.clientWidth * 0.72), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
   const library = getUriWithOrg(orgslug, '/library')
   const academy = getUriWithOrg(orgslug, '/courses')
   const destinations = [library, 'https://radar.atlashub.si', 'https://club.atlashub.si/projects/AEI-REPO-EXPLORER.html', academy, library, 'https://club.atlashub.si/projects/ATLAS-PROJECTS-HUB.html']
   return <div className={styles.campus} data-atlas-living="home">
     <section className={styles.hero} onPointerMove={pointerLight} onPointerLeave={resetLight} aria-label={c.eyebrow}>
-      <div className={styles.heroScene} aria-hidden="true"><FlowArt/><div className={styles.orbit}/><div className={styles.mark}><Image src="/atlas/atlas-clubos-mark.svg" width={144} height={144} alt="" priority className={styles.brandMark}/></div><span className={styles.sceneIndex}>ATLAS / 01</span></div>
-      <div className={styles.heroCopy}><p className={styles.eyebrow}>{c.eyebrow}</p><h1>{c.lead}<em>{c.accent}</em></h1><p className={styles.intro}>{c.text}</p><div className={styles.actions}><Link className={styles.primary} href={library}>{c.explore}<span aria-hidden="true">↗</span></Link><Link className={styles.secondary} href={academy}>{c.academy}</Link></div><a className={styles.portalLink} href="https://club.atlashub.si/entrar?tubes=1">{c.portal} <span aria-hidden="true">↗</span></a></div>
+      <div className={styles.heroScene}>
+        <iframe className={styles.liveFrame} src="/atlas/living-scene/index.html" title="Atlas Living Core — interactive particles and luminous tubes" loading="eager" referrerPolicy="no-referrer" />
+      </div>
+      <div className={styles.heroCopy}><p className={styles.eyebrow}>{c.eyebrow}</p><h1>{c.lead}<em>{c.accent}</em></h1><p className={styles.intro}>{c.text}</p><div className={styles.actions}><Link className={styles.primary} href={library}>{c.explore}<span aria-hidden="true">↗</span></Link><Link className={styles.secondary} href={academy}>{c.academy}</Link></div><a className={styles.portalLink} href="https://club.atlashub.si/entrar?tubes=1">{c.portal} <span aria-hidden="true">↗</span></a><div className={styles.diana}><Image src="/atlas/living-media/diana-avatar.webp" width={56} height={70} alt="Diana" unoptimized/><span><strong>Diana</strong><small>AtlasClub</small></span></div></div>
     </section>
-    <section className={styles.portals} aria-label={c.title}><header className={styles.sectionHead}><div><p className={styles.eyebrow}>ATLAS / 02 — DISCOVERY</p><h2>{c.title}</h2></div><p>{c.sub}</p></header>
-      <div className={styles.grid}>{c.pillars.map(([title,description],i)=><Link key={i} href={destinations[i]} className={styles.portal} data-variant={i} onPointerMove={pointerLight} onPointerLeave={resetLight}><PortalArt variant={i}/><span className={styles.number}>0{i+1}</span><div className={styles.portalText}><h3>{title}</h3><p>{description}</p></div><span className={styles.arrow} aria-hidden="true">↗</span></Link>)}</div>
+    <section className={styles.portals} aria-label={c.title}><header className={styles.sectionHead}><div><h2>{c.title}</h2><p>{c.sub}</p></div><div className={styles.railControls}><button type="button" onClick={()=>slide(-1)} aria-label="Previous / Anterior">←</button><button type="button" onClick={()=>slide(1)} aria-label="Next / Seguinte">→</button></div></header>
+      <div className={styles.grid} ref={rail}>{c.pillars.map(([title,description],i)=><Link key={i} href={destinations[i]} className={styles.portal} data-variant={i} onPointerMove={pointerLight} onPointerLeave={resetLight}>
+        {i === 3 || i === 5 ? <Image className={styles.portalPhoto} src={i === 3 ? "/atlas/living-media/club-learner.webp" : "/atlas/living-media/portal-clubatlas.webp"} alt="" fill sizes="(max-width:640px) 85vw, 380px" unoptimized/> : <PortalArt variant={i}/>}
+        <div className={styles.portalText}><h3>{title}</h3><p>{description}</p></div><span className={styles.arrow} aria-hidden="true">↗</span></Link>)}</div>
     </section>
+    <div className={styles.clubBanner}><Image src="/atlas/living-media/banner.webp" width={1640} height={624} alt="AtlasClub — Quem tem, partilha. Quem precisa, pergunta." sizes="100vw" unoptimized /></div>
   </div>
 }
 
 export function AtlasSectionHeader({ orgslug, kind }: {orgslug:string;kind:'library'|'courses'}) {
   const c = useCopy()
   if (!isAtlasLivingCampus(orgslug)) return null
-  return <section className={styles.sectionBanner} aria-label={c[kind]}><FlowArt compact/><div><p className={styles.eyebrow}>ATLASCLUB / {kind === 'library' ? 'KNOWLEDGE' : 'LEARNING'}</p><h2>{c[kind]}</h2><p>{kind==='library'?c.librarySub:c.coursesSub}</p></div></section>
+  return <section className={styles.sectionBanner} aria-label={c[kind]}><div className={styles.sectionAtmosphere} aria-hidden="true"/><div><p className={styles.eyebrow}>ATLASCLUB</p><h2>{c[kind]}</h2><p>{kind==='library'?c.librarySub:c.coursesSub}</p></div></section>
 }
 
 export function AtlasCardFrame({ orgslug, children }: { orgslug: string; children: ReactNode }) {
   if (!isAtlasLivingCampus(orgslug)) return <>{children}</>
   return <div className={styles.cardFrame} onPointerMove={pointerLight} onPointerLeave={resetLight}>{children}</div>
 }
+

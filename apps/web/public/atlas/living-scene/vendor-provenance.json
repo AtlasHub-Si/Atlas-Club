@@ -1,0 +1,12 @@
+{
+  "package": "threejs-components",
+  "version": "0.0.30",
+  "license": "ISC",
+  "bundledThreeJsLicense": "MIT",
+  "upstream": "https://www.npmjs.com/package/threejs-components/v/0.0.30",
+  "file": "tubes1.min.js",
+  "size": 804903,
+  "sha256": "ff5885f4ef6b05855407f008f96c58d121cef683bba23051cf7bc153299ca241",
+  "verification": "Vercel preview build compared the published npm artifact to the original Atlas portal bundle and confirmed identical SHA-256 (2026-12-17).",
+  "notes": "Original license headers retained. See THIRD-PARTY-NOTICES.txt. No private portal logic is redistributed."
+}
