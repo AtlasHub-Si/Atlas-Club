@@ -3,7 +3,7 @@
 // Source: https://github.com/sergiomonteiro-atlas/react-bits/tree/c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3
 'use client';
 
-import { useRef, useCallback, useEffect, type ReactNode } from 'react';
+import { useRef, useCallback, useEffect, type ReactNode, type FC, type PointerEvent, type CSSProperties } from 'react';
 import './AtlasBorderGlow.css';
 
 interface BorderGlowProps {
@@ -90,7 +90,7 @@ function animateValue({ start = 0, end = 100, duration = 1000, delay = 0, ease =
   };
 }
 
-const BorderGlow: React.FC<BorderGlowProps> = ({
+const BorderGlow: FC<BorderGlowProps> = ({
   children,
   className = '',
   edgeSensitivity = 30,
@@ -133,7 +133,7 @@ const BorderGlow: React.FC<BorderGlowProps> = ({
     return degrees;
   }, [getCenterOfElement]);
 
-  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = useCallback((e: PointerEvent<HTMLDivElement>) => {
     const card = cardRef.current;
     if (!card || e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -194,7 +194,7 @@ const BorderGlow: React.FC<BorderGlowProps> = ({
         '--fill-opacity': fillOpacity,
         ...glowVars,
         ...buildGradientVars(colors),
-      } as React.CSSProperties}
+      } as CSSProperties}
     >
       <span className="atlas-rb-edge-light" aria-hidden="true" />
       <div className="atlas-rb-border-glow-inner">

@@ -67,7 +67,7 @@ export default function GradientText({
   const wakeRef = useRef<(() => void) | null>(null);
   const palette = colors.length > 1 ? colors : [colors[0] ?? '#ffffff', colors[0] ?? '#ffffff'];
 
-  settingsRef.current = {
+  const settings: Settings = {
     colors: palette,
     speed: Math.max(0.2, animationSpeed),
     variant: VARIANTS.includes(variant as Variant) ? (variant as Variant) : 'linear',
@@ -79,6 +79,7 @@ export default function GradientText({
   };
 
   useEffect(() => {
+    settingsRef.current = settings;
     wakeRef.current?.();
   });
 
