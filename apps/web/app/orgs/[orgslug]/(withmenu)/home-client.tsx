@@ -1,5 +1,6 @@
 'use client'
 import React from 'react'
+import { AtlasLivingHome, isAtlasLivingCampus } from '@components/AtlasLiving/LivingCampus'
 import { useOrg } from '@components/Contexts/OrgContext'
 import { useCourses } from '@/hooks/queries/useCourses'
 import LandingClassic from '@components/Landings/LandingClassic'
@@ -53,6 +54,7 @@ export default function HomeClient({ orgslug }: { orgslug: string }) {
   return (
     <div className="w-full">
       {orgJsonLd && <JsonLd data={orgJsonLd} />}
+      {isAtlasLivingCampus(orgslug) && <AtlasLivingHome orgslug={orgslug} />}
       {hasCustomLanding ? (
         <LandingCustom landing={landingConfig} orgslug={orgslug} />
       ) : (

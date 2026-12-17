@@ -16,6 +16,7 @@ import { getUriWithOrg } from '@services/config/config'
 import { shareFolderLink } from '@components/Dashboard/Library/shareFolder'
 import { FolderSimple, LinkSimple } from '@phosphor-icons/react'
 import { FolderCard, LibraryItemCard } from '../../library-cards'
+import { AtlasCardFrame } from '@components/AtlasLiving/LivingCampus'
 import { useTrackView, AnalyticsEvent } from '@services/analytics'
 
 function FolderClient({
@@ -122,7 +123,7 @@ function FolderClient({
               {subfolders.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {subfolders.map((sub: any) => (
-                    <FolderCard key={sub.folder_uuid} folder={sub} orgslug={orgslug} />
+                    <AtlasCardFrame key={sub.folder_uuid} orgslug={orgslug}><FolderCard folder={sub} orgslug={orgslug} /></AtlasCardFrame>
                   ))}
                 </div>
               )}
@@ -130,7 +131,7 @@ function FolderClient({
               {items.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 items-start">
                   {items.map((item: any) => (
-                    <LibraryItemCard key={item.resource_uuid} item={item} orgslug={orgslug} />
+                    <AtlasCardFrame key={item.resource_uuid} orgslug={orgslug}><LibraryItemCard item={item} orgslug={orgslug} /></AtlasCardFrame>
                   ))}
                 </div>
               )}

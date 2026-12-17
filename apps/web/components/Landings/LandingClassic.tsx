@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { AtlasCardFrame } from '@components/AtlasLiving/LivingCampus'
 import GeneralWrapperStyled from '@components/Objects/StyledElements/Wrappers/GeneralWrapper'
 import TypeOfContentTitle from '@components/Objects/StyledElements/Titles/TypeOfContentTitle'
 import CourseThumbnail from '@components/Objects/Thumbnails/CourseThumbnail'
@@ -49,7 +50,7 @@ function LandingClassic({ courses, orgslug, org_id }: LandingClassicProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {displayedCourses.map((course: any) => (
               <div key={course.course_uuid} className="flex">
-                <CourseThumbnail course={course} orgslug={orgslug} />
+                <AtlasCardFrame orgslug={orgslug}><CourseThumbnail course={course} orgslug={orgslug} /></AtlasCardFrame>
               </div>
             ))}
             {courses.length === 0 && (

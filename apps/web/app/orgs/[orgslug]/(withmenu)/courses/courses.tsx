@@ -1,4 +1,5 @@
 'use client'
+import { AtlasSectionHeader, AtlasCardFrame } from '@components/AtlasLiving/LivingCampus'
 import CreateCourseModal from '@components/Objects/Modals/Course/Create/CreateCourse'
 import Modal from '@components/Objects/StyledElements/Modal/Modal'
 import React, { useState, useMemo, useEffect } from 'react'
@@ -183,6 +184,7 @@ function Courses(props: CourseProps) {
     <FeatureGate feature="courses" orgslug={orgslug} context="public">
     <div className="w-full">
       <GeneralWrapperStyled>
+        <AtlasSectionHeader orgslug={orgslug} kind="courses" />
         <div className="flex flex-col space-y-2 mb-2">
           <div className="flex items-center justify-between">
             <TypeOfContentTitle title={t('courses.courses')} type="cou" />
@@ -282,7 +284,7 @@ function Courses(props: CourseProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {paginatedCourses.map((course: any, index: number) => (
               <div key={course.course_uuid} className="">
-                <CourseThumbnail course={course} orgslug={orgslug} isPriority={currentPage === 1 && index < 3} />
+                <AtlasCardFrame orgslug={orgslug}><CourseThumbnail course={course} orgslug={orgslug} isPriority={currentPage === 1 && index < 3} /></AtlasCardFrame>
               </div>
             ))}
             {filteredCourses.length === 0 && searchQuery && (
