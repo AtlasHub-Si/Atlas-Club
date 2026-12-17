@@ -1,11 +1,14 @@
 'use client'
 
-import { useId, useRef, type ReactNode, type PointerEvent } from 'react'
+import { useRef, type ReactNode, type PointerEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useTranslation } from 'react-i18next'
 import { getUriWithOrg } from '@services/config/config'
 import styles from './LivingCampus.module.css'
+import AtlasGlareHover from './AtlasGlareHover'
+import AtlasSpotlightCard from './AtlasSpotlightCard'
+import AtlasUniverseScene from './AtlasUniverseScene'
 
 // Restrict this experience to the existing Atlas-branded build and the
 // documented Atlas organization. Other tenants and dashboard routes stay unchanged.
@@ -68,25 +71,6 @@ function resetLight(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.removeProperty('--atlas-y')
 }
 
-function PortalArt({ variant }: { variant: number }) {
-  const id = useId()
-  const gradient = id + '-g'
-  const colors = ['#67d2e9','#99c9e7','#bca3ef','#e3bc7d','#79c5b6','#e2c28f']
-  const ink = colors[variant] || colors[0]
-  return <svg className={styles.portalArt} viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-    <defs><linearGradient id={gradient} x1="0%" y1="100%" x2="100%" y2="0%"><stop stopColor="#0d2238"/><stop offset=".65" stopColor={ink}/><stop offset="1" stopColor="#f5f4e7"/></linearGradient></defs>
-    <g fill="none" stroke={ink} strokeOpacity=".2">{Array.from({length:6},(_,i)=><ellipse key={i} cx="220" cy="96" rx={30+i*18} ry={19+i*12} transform={'rotate('+(variant*19-28)+' 220 96)'}/>)}</g>
-    <g stroke={'url(#'+gradient+')'} strokeWidth="1.4" fill="none">
-      {variant===0 ? <>{Array.from({length:8},(_,i)=><path key={i} d={'M220 96 L'+(220+84*Math.cos(i*Math.PI/4))+' '+(96+68*Math.sin(i*Math.PI/4))+' L'+(220+38*Math.cos((i+1)*Math.PI/4))+' '+(96+30*Math.sin((i+1)*Math.PI/4))+' Z'}/>)}<circle cx="220" cy="96" r="23"/></>
-      :variant===1 ? <><circle cx="220" cy="96" r="62"/><ellipse cx="220" cy="96" rx="28" ry="62"/><path d="M158 96h124M173 62q47 25 94 0M173 130q47-25 94 0M220 96l59-26"/><circle cx="279" cy="70" r="4" fill={ink}/></>
-      :variant===2 ? <>{Array.from({length:7},(_,i)=><path key={i} d={'M'+(160+i*17)+' 148 L'+(198+i*7)+' '+(30+i*11)+' L'+(276-i*7)+' '+(64+i*8)+' Z'}/>)}</>
-      :variant===3 ? <><path d="M155 70l65-24 65 24-65 26zM170 83v39l50 24 50-24V83M220 96v50M285 70v61"/><path d="M155 139l65 25 65-25M155 151l65 25 65-25" opacity=".55"/></>
-      :variant===4 ? <>{Array.from({length:5},(_,i)=><rect key={i} x={168+i*10} y={42+i*12} width="88" height="77" rx="4" transform={'rotate('+(i*7-14)+' 220 96)'}/>)}</>
-      :<>{Array.from({length:5},(_,i)=><g key={i} transform={'rotate('+(i*72)+' 220 96)'}><path d="M220 96l-34-58 34-18 34 18z"/><circle cx="220" cy="20" r="3" fill={ink}/></g>)}<circle cx="220" cy="96" r="14"/></>}
-    </g>
-  </svg>
-}
-
 export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
   const c = useCopy()
   const rail = useRef<HTMLDivElement>(null)
@@ -106,9 +90,16 @@ export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
       <div className={styles.heroCopy}><p className={styles.eyebrow}>{c.eyebrow}</p><h1>{c.lead}<em>{c.accent}</em></h1><p className={styles.intro}>{c.text}</p><div className={styles.actions}><Link className={styles.primary} href={library}>{c.explore}<span aria-hidden="true">↗</span></Link><Link className={styles.secondary} href={academy}>{c.academy}</Link></div><a className={styles.portalLink} href="https://club.atlashub.si/entrar?tubes=1">{c.portal} <span aria-hidden="true">↗</span></a><div className={styles.diana}><Image src="/atlas/living-media/diana-avatar.webp" width={56} height={70} alt="Diana" unoptimized/><span><strong>Diana</strong><small>AtlasClub</small></span></div></div>
     </section>
     <section className={styles.portals} aria-label={c.title}><header className={styles.sectionHead}><div><h2>{c.title}</h2><p>{c.sub}</p></div><div className={styles.railControls}><button type="button" onClick={()=>slide(-1)} aria-label="Previous / Anterior">←</button><button type="button" onClick={()=>slide(1)} aria-label="Next / Seguinte">→</button></div></header>
-      <div className={styles.grid} ref={rail}>{c.pillars.map(([title,description],i)=><Link key={i} href={destinations[i]} className={styles.portal} data-variant={i} onPointerMove={pointerLight} onPointerLeave={resetLight}>
-        {i === 3 || i === 5 ? <Image className={styles.portalPhoto} src={i === 3 ? "/atlas/living-media/club-learner.webp" : "/atlas/living-media/portal-clubatlas.webp"} alt="" fill sizes="(max-width:640px) 85vw, 380px" unoptimized/> : <PortalArt variant={i}/>}
-        <div className={styles.portalText}><h3>{title}</h3><p>{description}</p></div><span className={styles.arrow} aria-hidden="true">↗</span></Link>)}</div>
+      <div className={styles.grid} ref={rail} aria-label={c.title}>{c.pillars.map(([title,description],i)=>
+        <AtlasGlareHover key={i} className={styles.portalShell} width="100%" height="auto" borderRadius="22px" glareColor={['#88e6ff','#8de7c6','#c5b7ff','#f1d29b','#a2eee1','#a8ceff'][i]} glareOpacity={.22} glareSize={27} transitionDuration={820} mode="hover">
+          <Link href={destinations[i]} className={styles.portal} data-variant={i} onPointerMove={pointerLight} onPointerLeave={resetLight}>
+            <div className={styles.universeVisual}>
+              {i===3 || i===5 ? <Image className={styles.portalPhoto} src={i===3 ? "/atlas/living-media/club-learner.webp" : "/atlas/living-media/portal-clubatlas.webp"} alt="" fill sizes="(max-width:640px) 85vw, 420px" unoptimized/> : null}
+              <AtlasUniverseScene variant={i}/>
+            </div>
+            <div className={styles.portalText}><h3>{title}</h3><p>{description}</p></div><span className={styles.arrow} aria-hidden="true">↗</span>
+          </Link>
+        </AtlasGlareHover>)}</div>
     </section>
     <div className={styles.clubBanner}><Image src="/atlas/living-media/banner.webp" width={1640} height={624} alt="AtlasClub — Quem tem, partilha. Quem precisa, pergunta." sizes="100vw" unoptimized /></div>
   </div>
@@ -117,11 +108,11 @@ export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
 export function AtlasSectionHeader({ orgslug, kind }: {orgslug:string;kind:'library'|'courses'}) {
   const c = useCopy()
   if (!isAtlasLivingCampus(orgslug)) return null
-  return <section className={styles.sectionBanner} aria-label={c[kind]}><div className={styles.sectionAtmosphere} aria-hidden="true"/><div><p className={styles.eyebrow}>ATLASCLUB</p><h2>{c[kind]}</h2><p>{kind==='library'?c.librarySub:c.coursesSub}</p></div></section>
+  return <section className={styles.sectionBanner} aria-label={c[kind]}><div className={styles.sectionAtmosphere} aria-hidden="true"><AtlasUniverseScene variant={kind==='library'?4:3}/></div><div className={styles.sectionText}><p className={styles.eyebrow}>ATLASCLUB</p><h2>{c[kind]}</h2><p>{kind==='library'?c.librarySub:c.coursesSub}</p></div></section>
 }
 
 export function AtlasCardFrame({ orgslug, children }: { orgslug: string; children: ReactNode }) {
   if (!isAtlasLivingCampus(orgslug)) return <>{children}</>
-  return <div className={styles.cardFrame} onPointerMove={pointerLight} onPointerLeave={resetLight}>{children}</div>
+  return <AtlasSpotlightCard className={styles.cardFrame} spotlightColor="#77bfd8" spotlightSize={210} intensity={.12} borderGlow={.72} proximity={0} smoothing={.24} flare={false}>{children}</AtlasSpotlightCard>
 }
 

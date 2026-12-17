@@ -23,6 +23,8 @@ const LTR_LOCKED = [
 ];
 
 export default [
+    // Exact verified upstream minified asset: preserve its byte identity; first-party scene.js stays linted.
+    { ignores: ['public/atlas/living-scene/tubes1.min.js'] },
     js.configs.recommended,
     ...nextConfig,
     {

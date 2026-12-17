@@ -336,7 +336,7 @@ async function supportsGraphics() {
     const probe=document.createElement('canvas');
     const gl=probe.getContext('webgl2',{failIfMajorPerformanceCaveat:true});
     if(gl){gl.getExtension('WEBGL_lose_context')?.loseContext();return true;}
-  } catch {}
+  } catch { /* unsupported or already disposed */ }
   try { return !!(navigator.gpu && await navigator.gpu.requestAdapter()); }
   catch { return false; }
 }
@@ -356,9 +356,9 @@ async function tryTubes() {
     // Keep CPU fallback visible until actual rendering finishes one frame.
     const previous=candidate.three.onAfterRender;
     candidate.three.onAfterRender=(...args)=>{previous?.(...args); if(running) scene.dataset.tubes='active';};
-  } catch(error) {
+  } catch(_error) {
     gpuFailed=true;scene.dataset.tubes='fallback';
-    try { tubes?.dispose(); } catch {} tubes=null;
+    try { tubes?.dispose(); } catch { /* unsupported or already disposed */ } tubes=null;
     console.info('Atlas: native graphics unavailable; animated Canvas fallback selected.');
   } finally {initializing=false;}
 }
@@ -379,7 +379,7 @@ function sync(){if(reduced.matches||userPaused||document.hidden||!inView)stop();
 toggler.addEventListener('click',()=>{if(reduced.matches)return;userPaused=!userPaused;sync();});
 function preference(){toggler.disabled=reduced.matches;toggler.title=reduced.matches?'Preferência do sistema: movimento reduzido':'';sync();}
 reduced.addEventListener('change',preference);document.addEventListener('visibilitychange',sync);
-window.addEventListener('pagehide',()=>{stop();try{tubes?.dispose();}catch{}tubes=null;});
+window.addEventListener('pagehide',()=>{stop();try{tubes?.dispose();}catch{ /* already disposed */ }tubes=null;});
 window.addEventListener('pageshow',sync);
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();},{threshold:.02}).observe(document.body);
 preference();
