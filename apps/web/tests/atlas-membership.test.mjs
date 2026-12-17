@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { atlasJoinIsInviteOnly, atlasSocialLinks } from '../components/AtlasLiving/atlasMembership'
+import { atlasJoinIsInviteOnly, atlasSocialLinks } from '../components/AtlasLiving/membershipConfig'
 
 describe('AtlasClub member invitations', () => {
   test('only configured valid HTTPS channels are included and duplicates are omitted', () => {

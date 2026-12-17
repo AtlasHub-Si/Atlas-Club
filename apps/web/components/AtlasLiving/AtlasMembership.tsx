@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useOrgMembership } from '@components/Contexts/OrgContext'
 import { useLHSession } from '@components/Contexts/LHSessionContext'
 import { getUriWithOrg } from '@services/config/config'
-import { atlasJoinIsInviteOnly, atlasSocialLinks } from './atlasMembership'
+import { atlasJoinIsInviteOnly, atlasSocialLinks } from './membershipConfig'
 import styles from './LivingCampus.module.css'
 
 const words = {
