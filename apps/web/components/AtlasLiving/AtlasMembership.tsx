@@ -7,6 +7,8 @@ import { useLHSession } from '@components/Contexts/LHSessionContext'
 import { getUriWithOrg } from '@services/config/config'
 import { atlasJoinIsInviteOnly, atlasSocialLinks } from './membershipConfig'
 import styles from './LivingCampus.module.css'
+import AtlasBorderGlow from './AtlasBorderGlow'
+import AtlasRaysLayer from './AtlasRaysLayer'
 
 const words = {
   pt: {
@@ -79,6 +81,7 @@ export default function AtlasMembership({ orgslug }: { orgslug: string }) {
   const m = useMembership(orgslug)
   const channels = atlasSocialLinks(m.org?.socials, m.org?.links)
   return <section className={styles.memberPanel} aria-labelledby="atlas-membership-title">
+    <AtlasRaysLayer/>
     <div className={styles.memberIntro}>
       <h2 id="atlas-membership-title">{m.c.headline}</h2>
       <p>{m.member ? m.c.memberMsg : m.c.intro}</p>
@@ -90,8 +93,8 @@ export default function AtlasMembership({ orgslug }: { orgslug: string }) {
       </div>}
     </div>
     <div className={styles.memberOptions}>
-      <div className={styles.freeOption}><h3>{m.c.free}</h3><p>{m.c.freeDesc}</p></div>
-      <div className={styles.premiumOption}><span>{m.c.future}</span><h3>{m.c.premium}</h3><p>{m.c.premiumDesc}</p></div>
+      <AtlasBorderGlow className={styles.freeGlow} backgroundColor="#102d38" borderRadius={20} glowRadius={24} glowIntensity={0.72} glowColor="190 68 70" colors={['#75D9EA','#9CE8CE','#357A9D']} fillOpacity={0.26}><div className={styles.planContent}><h3>{m.c.free}</h3><p>{m.c.freeDesc}</p></div></AtlasBorderGlow>
+      <AtlasBorderGlow className={styles.premiumGlow} backgroundColor="#222936" borderRadius={20} glowRadius={24} glowIntensity={0.66} glowColor="40 72 72" colors={['#E4BF83','#B79465','#7399B2']} fillOpacity={0.20}><div className={styles.planContent}><span>{m.c.future}</span><h3>{m.c.premium}</h3><p>{m.c.premiumDesc}</p></div></AtlasBorderGlow>
     </div>
     <div className={styles.memberChannels}>
       {channels.length > 0 && <div><h3>{m.c.channels}</h3><div className={styles.channelLinks}>{channels.map(channel => <a key={channel.url} href={channel.url} target="_blank" rel="noopener noreferrer">{channel.label} <span aria-hidden="true">↗</span></a>)}</div></div>}

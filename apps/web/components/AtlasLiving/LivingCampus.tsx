@@ -4,17 +4,19 @@ import { useRef, type ReactNode, type PointerEvent } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useTranslation } from 'react-i18next'
-import { getUriWithOrg } from '@services/config/config'
+import { getUriWithOrg, getConfig } from '@services/config/config'
 import styles from './LivingCampus.module.css'
 import AtlasGlareHover from './AtlasGlareHover'
 import AtlasSpotlightCard from './AtlasSpotlightCard'
 import AtlasUniverseScene from './AtlasUniverseScene'
 import AtlasMembership, { AtlasJoinAction } from './AtlasMembership'
+import AtlasGradientText from './AtlasGradientText'
+import { isAtlasBrandEnabled } from './membershipConfig'
 
 // Restrict this experience to the existing Atlas-branded build and the
 // documented Atlas organization. Other tenants and dashboard routes stay unchanged.
 export function isAtlasLivingCampus(orgslug: string) {
-  return process.env.NEXT_PUBLIC_ATLAS_CLUBOS_BRAND === 'true' && orgslug === 'atlas-club'
+  return isAtlasBrandEnabled(orgslug, getConfig('NEXT_PUBLIC_ATLAS_CLUBOS_BRAND', process.env.NEXT_PUBLIC_ATLAS_CLUBOS_BRAND ?? 'false'))
 }
 
 type Copy = { eyebrow: string; lead: string; accent: string; text: string; explore: string; academy: string; portal: string; title: string; sub: string; library: string; librarySub: string; courses: string; coursesSub: string; pillars: readonly [string, string][] }
@@ -78,7 +80,10 @@ export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
   const slide = (direction: number) => {
     const el = rail.current
     if (!el) return
-    el.scrollBy({ left: direction * Math.max(240, el.clientWidth * 0.72), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    const firstCard = el.firstElementChild
+    const gap = Number.parseFloat(window.getComputedStyle(el).columnGap) || 18
+    const step = (firstCard?.getBoundingClientRect().width || Math.max(240, el.clientWidth * 0.72)) + gap
+    el.scrollBy({ left: direction * step, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
   const library = getUriWithOrg(orgslug, '/library')
   const academy = getUriWithOrg(orgslug, '/courses')
@@ -88,7 +93,7 @@ export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
       <div className={styles.heroScene}>
         <iframe className={styles.liveFrame} src="/atlas/living-scene/index.html" title="Atlas Living Core — interactive particles and luminous tubes" loading="eager" referrerPolicy="no-referrer" />
       </div>
-      <div className={styles.heroCopy}><p className={styles.eyebrow}>{c.eyebrow}</p><h1>{c.lead}<em>{c.accent}</em></h1><p className={styles.intro}>{c.text}</p><div className={styles.actions}><AtlasJoinAction orgslug={orgslug}/><Link className={styles.secondary} href={library}>{c.explore}<span aria-hidden="true">↗</span></Link><Link className={styles.secondary} href={academy}>{c.academy}</Link></div><a className={styles.portalLink} href="https://club.atlashub.si/entrar?tubes=1">{c.portal} <span aria-hidden="true">↗</span></a><div className={styles.diana}><Image src="/atlas/living-media/diana-avatar.webp" width={56} height={70} alt="Diana" unoptimized/><span><strong>Diana</strong><small>AtlasClub</small></span></div></div>
+      <div className={styles.heroCopy}><p className={styles.eyebrow}>{c.eyebrow}</p><h1>{c.lead}<em><AtlasGradientText className={styles.heroGradient} colors={['#f5e0b6','#d6b47e','#f8efd8','#9fc1cb']} animationSpeed={9} scale={2} yoyo direction="diagonal">{c.accent}</AtlasGradientText></em></h1><p className={styles.intro}>{c.text}</p><div className={styles.actions}><AtlasJoinAction orgslug={orgslug}/><Link className={styles.secondary} href={library}>{c.explore}<span aria-hidden="true">↗</span></Link><Link className={styles.secondary} href={academy}>{c.academy}</Link></div><a className={styles.portalLink} href="https://club.atlashub.si/entrar?tubes=1">{c.portal} <span aria-hidden="true">↗</span></a><div className={styles.diana}><Image src="/atlas/living-media/diana-avatar.webp" width={56} height={70} alt="Diana" unoptimized/><span><strong>Diana</strong><small>AtlasClub</small></span></div></div>
     </section>
     <section className={styles.portals} aria-label={c.title}><header className={styles.sectionHead}><div><h2>{c.title}</h2><p>{c.sub}</p></div><div className={styles.railControls}><button type="button" onClick={()=>slide(-1)} aria-label="Previous / Anterior">←</button><button type="button" onClick={()=>slide(1)} aria-label="Next / Seguinte">→</button></div></header>
       <div className={styles.grid} ref={rail} aria-label={c.title}>{c.pillars.map(([title,description],i)=>

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { atlasJoinIsInviteOnly, atlasSocialLinks } from '../components/AtlasLiving/membershipConfig'
+import { atlasJoinIsInviteOnly, atlasSocialLinks, isAtlasBrandEnabled } from '../components/AtlasLiving/membershipConfig'
 
 describe('AtlasClub member invitations', () => {
   test('only configured valid HTTPS channels are included and duplicates are omitted', () => {
@@ -20,4 +20,11 @@ describe('AtlasClub member invitations', () => {
     expect(atlasJoinIsInviteOnly({ features: { members: { signup_mode: 'open' } } })).toBe(false)
     expect(atlasJoinIsInviteOnly(null)).toBe(false)
   })
+})
+
+ test('brand is explicitly enabled for one native tenant only', () => {
+  expect(isAtlasBrandEnabled('atlas-club', 'true')).toBe(true)
+  expect(isAtlasBrandEnabled('other-org', 'true')).toBe(false)
+  expect(isAtlasBrandEnabled('atlas-club', 'false')).toBe(false)
+  expect(isAtlasBrandEnabled('atlas-club', '')).toBe(false)
 })

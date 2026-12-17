@@ -43,3 +43,8 @@ export function atlasJoinIsInviteOnly(config: unknown): boolean {
     : value.features?.members?.signup_mode
   return mode === 'inviteOnly'
 }
+
+// A runtime brand flag must never activate Atlas on another tenant.
+export function isAtlasBrandEnabled(orgslug: string, flag: string): boolean {
+  return flag === 'true' && orgslug === 'atlas-club'
+}
