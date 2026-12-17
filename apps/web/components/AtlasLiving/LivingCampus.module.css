@@ -138,3 +138,25 @@
 .resourceCover[data-variant="3"]{background:radial-gradient(ellipse at 50% 40%,#453923,#231c23 48%,#101725)}
 .resourceCover[data-variant="4"]{background:radial-gradient(ellipse at 50% 40%,#194242,#10282b 55%,#091a23)}
 .resourceCover:before{position:absolute;content:"";inset:0;background:linear-gradient(#7cb4d00b 1px,transparent 1px),linear-gradient(90deg,#7cb4d00b 1px,transparent 1px);background-size:20px 20px;mask-image:radial-gradient(ellipse,#000,transparent 76%);pointer-events:none}
+
+/* AtlasClub membership invitation — native LearnHouse routes and org settings. */
+.memberPanel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,42px);margin:clamp(24px,4vw,48px) 0;padding:clamp(24px,4vw,56px);border:1px solid #374e61;border-radius:clamp(18px,2vw,28px);background:radial-gradient(ellipse at 100% 10%,#1a3447 0%,#0e1a29 45%,#080f1b 100%);color:#eef4f8}
+.memberIntro h2{font-size:clamp(1.65rem,3vw,3.1rem);line-height:1.06;font-weight:650;letter-spacing:-.04em;color:#f5f4ee;margin:0 0 16px;text-wrap:balance}
+.memberIntro p,.memberOptions p{font-size:15px;line-height:1.65;color:#bed0de;margin:0 0 22px;max-width:54ch}
+.memberOptions{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:stretch}
+.freeOption,.premiumOption{padding:20px 16px;border:1px solid #698caa66;border-radius:16px;background:#15283a88}
+.freeOption{border-color:#82c7d0a0;background:linear-gradient(150deg,#163e4a,#0e2235)}
+.premiumOption{border-color:#cba86b70;background:linear-gradient(150deg,#2a2c31,#18202c)}
+.memberOptions h3{font-size:18px;color:#e9f9fc;font-weight:700;margin:5px 0 10px;overflow-wrap:anywhere}
+.memberOptions p{font-size:13px;margin:0}
+.premiumOption>span{display:inline-block;color:#e4bf83;font-size:11px;font-weight:600}
+.memberChannels{grid-column:1/-1;border-top:1px solid #7894a43e;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.memberChannels h3{font-size:13px;color:#d0e3ee;margin:0 0 9px;font-weight:600}
+.channelLinks{display:flex;gap:10px;flex-wrap:wrap}
+.channelLinks a,.contactLink{color:#d7eaf4;font-size:13px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.memberInline{margin-top:15px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.memberInline p{font-size:13px;color:#d0e3ee;margin:0;max-width:42ch}
+.memberInline .secondary{min-height:38px;padding:8px 14px}
+.memberPanel a:focus-visible,.memberInline a:focus-visible{outline:2px solid #8be1ef;outline-offset:4px}
+@media(max-width:860px){.memberPanel{grid-template-columns:1fr}.memberOptions{max-width:100%}}
+@media(max-width:420px){.memberOptions{grid-template-columns:1fr}}

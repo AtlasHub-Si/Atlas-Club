@@ -9,6 +9,7 @@ import styles from './LivingCampus.module.css'
 import AtlasGlareHover from './AtlasGlareHover'
 import AtlasSpotlightCard from './AtlasSpotlightCard'
 import AtlasUniverseScene from './AtlasUniverseScene'
+import AtlasMembership, { AtlasJoinAction } from './AtlasMembership'
 
 // Restrict this experience to the existing Atlas-branded build and the
 // documented Atlas organization. Other tenants and dashboard routes stay unchanged.
@@ -87,7 +88,7 @@ export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
       <div className={styles.heroScene}>
         <iframe className={styles.liveFrame} src="/atlas/living-scene/index.html" title="Atlas Living Core — interactive particles and luminous tubes" loading="eager" referrerPolicy="no-referrer" />
       </div>
-      <div className={styles.heroCopy}><p className={styles.eyebrow}>{c.eyebrow}</p><h1>{c.lead}<em>{c.accent}</em></h1><p className={styles.intro}>{c.text}</p><div className={styles.actions}><Link className={styles.primary} href={library}>{c.explore}<span aria-hidden="true">↗</span></Link><Link className={styles.secondary} href={academy}>{c.academy}</Link></div><a className={styles.portalLink} href="https://club.atlashub.si/entrar?tubes=1">{c.portal} <span aria-hidden="true">↗</span></a><div className={styles.diana}><Image src="/atlas/living-media/diana-avatar.webp" width={56} height={70} alt="Diana" unoptimized/><span><strong>Diana</strong><small>AtlasClub</small></span></div></div>
+      <div className={styles.heroCopy}><p className={styles.eyebrow}>{c.eyebrow}</p><h1>{c.lead}<em>{c.accent}</em></h1><p className={styles.intro}>{c.text}</p><div className={styles.actions}><AtlasJoinAction orgslug={orgslug}/><Link className={styles.secondary} href={library}>{c.explore}<span aria-hidden="true">↗</span></Link><Link className={styles.secondary} href={academy}>{c.academy}</Link></div><a className={styles.portalLink} href="https://club.atlashub.si/entrar?tubes=1">{c.portal} <span aria-hidden="true">↗</span></a><div className={styles.diana}><Image src="/atlas/living-media/diana-avatar.webp" width={56} height={70} alt="Diana" unoptimized/><span><strong>Diana</strong><small>AtlasClub</small></span></div></div>
     </section>
     <section className={styles.portals} aria-label={c.title}><header className={styles.sectionHead}><div><h2>{c.title}</h2><p>{c.sub}</p></div><div className={styles.railControls}><button type="button" onClick={()=>slide(-1)} aria-label="Previous / Anterior">←</button><button type="button" onClick={()=>slide(1)} aria-label="Next / Seguinte">→</button></div></header>
       <div className={styles.grid} ref={rail} aria-label={c.title}>{c.pillars.map(([title,description],i)=>
@@ -101,6 +102,7 @@ export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
           </Link>
         </AtlasGlareHover>)}</div>
     </section>
+    <AtlasMembership orgslug={orgslug}/>
     <div className={styles.clubBanner}><Image src="/atlas/living-media/banner.webp" width={1640} height={624} alt="AtlasClub — Quem tem, partilha. Quem precisa, pergunta." sizes="100vw" unoptimized /></div>
   </div>
 }
@@ -108,7 +110,7 @@ export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
 export function AtlasSectionHeader({ orgslug, kind }: {orgslug:string;kind:'library'|'courses'}) {
   const c = useCopy()
   if (!isAtlasLivingCampus(orgslug)) return null
-  return <section className={styles.sectionBanner} aria-label={c[kind]}><div className={styles.sectionAtmosphere} aria-hidden="true"><AtlasUniverseScene variant={kind==='library'?4:3}/></div><div className={styles.sectionText}><p className={styles.eyebrow}>ATLASCLUB</p><h2>{c[kind]}</h2><p>{kind==='library'?c.librarySub:c.coursesSub}</p></div></section>
+  return <section className={styles.sectionBanner} aria-label={c[kind]}><div className={styles.sectionAtmosphere} aria-hidden="true"><AtlasUniverseScene variant={kind==='library'?4:3}/></div><div className={styles.sectionText}><p className={styles.eyebrow}>ATLASCLUB</p><h2>{c[kind]}</h2><p>{kind==='library'?c.librarySub:c.coursesSub}</p><AtlasJoinAction orgslug={orgslug} compact/></div></section>
 }
 
 export function AtlasCardFrame({ orgslug, children }: { orgslug: string; children: ReactNode }) {
