@@ -9,7 +9,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
 // Each scene is a distinct procedural illustration. Animate only while visible;
 // draw one composed frame for reduced-motion preferences.
-export default function AtlasUniverseScene({ variant }: { variant: number }) {
+export default function AtlasUniverseScene({ variant, hoverOnly = false }: { variant: number; hoverOnly?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = ref.current
@@ -17,9 +17,9 @@ export default function AtlasUniverseScene({ variant }: { variant: number }) {
     if (!canvas || !ctx) return
     const color = tones[variant] || tones[0]
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let width = 1, height = 1, dpr = 1, raf = 0, visible = false, last = 0, elapsed = 0
+    let width = 1, height = 1, dpr = 1, raf = 0, visible = false, hovered = false, focused = false, last = 0, elapsed = 0
     const cursor = { x: .5, y: .5, tx: .5, ty: .5 }
-    const root = canvas.closest('a') || canvas.parentElement
+    const root = canvas.closest('a,button') || canvas.parentElement
     const seed = (i: number) => { const f = Math.sin(i * 127.1 + variant * 39.73) * 43758.5453; return f - Math.floor(f) }
     const nodes = Array.from({length: 45}, (_, i) => ({ x:seed(i+1), y:seed(i+91), z:seed(i+181), speed:.25+seed(i+21)*.5 }))
 
@@ -79,7 +79,13 @@ export default function AtlasUniverseScene({ variant }: { variant: number }) {
         ctx.globalAlpha=.85;ctx.fillStyle=color;ctx.font='10px ui-monospace, monospace';ctx.fillText('>_  ENGINEERING',-122,78)
       } else if(variant===3) {
         // Academy: a restrained living gold annotation over official photography.
-        const a=t*.45;for(let i=0;i<3;i++)ring(65,-24,68+i*12,25+i*8,-.28,.16+i*.07)
+        if (hoverOnly) {
+          glow(0,-2,112,.16)
+          for(let i=0;i<4;i++)ring(0,-7,77+i*8,33+i*5,-.28,.12+i*.04)
+          for(let side of [-1,1]){const edge=side*76;poly([[0,30],[edge,9],[edge,-38],[side*12,-20],[0,-7]],.1,true);poly([[0,30],[edge,9],[edge,-38],[side*12,-20],[0,-7]],.85);for(let j=0;j<4;j++)line(side*13,-14+j*9,side*64,-29+j*9,.42)}
+          glow(0,-7,27,.3);point(0,-7,2.5,.95,'#ffeed6')
+        }
+        const a=t*.45;for(let i=0;i<3;i++)ring(hoverOnly?0:65,-24,68+i*12,25+i*8,-.28,.16+i*.07)
         for(let i=0;i<8;i++){const q=a+i*tau/8;const x=65+Math.cos(q)*90, y=-24+Math.sin(q)*34;point(x,y,1.6,.75);if(i%3===0)glow(x,y,13,.35)}
         const py=-62+(Math.sin(t*.5)+1)*48;line(-140,py,143,py,.43,.8)
       } else if(variant===4) {
@@ -97,7 +103,7 @@ export default function AtlasUniverseScene({ variant }: { variant: number }) {
     }
     const tick = (now:number) => {
       raf=0
-      if (!visible || document.hidden || motion.matches) return
+      if (!visible || document.hidden || motion.matches || (hoverOnly && !hovered && !focused)) return
       if (!last || now-last>=40) {
         elapsed+=last?Math.min(now-last,120)/1000:0
         last=now;cursor.x+=(cursor.tx-cursor.x)*.12;cursor.y+=(cursor.ty-cursor.y)*.12;render(elapsed)
@@ -106,7 +112,7 @@ export default function AtlasUniverseScene({ variant }: { variant: number }) {
     }
     const sync = () => {
       cancelAnimationFrame(raf);raf=0;last=0
-      if (visible && !document.hidden && !motion.matches) {canvas.dataset.motion='live';raf=requestAnimationFrame(tick)}
+      if (visible && !document.hidden && !motion.matches && (!hoverOnly || hovered || focused)) {canvas.dataset.motion='live';raf=requestAnimationFrame(tick)}
       else {canvas.dataset.motion='static';render(elapsed)}
     }
     const resize = () => {
@@ -119,12 +125,15 @@ export default function AtlasUniverseScene({ variant }: { variant: number }) {
       const e=event as PointerEvent, box=canvas.getBoundingClientRect()
       cursor.tx=Math.max(0,Math.min(1,(e.clientX-box.left)/Math.max(1,width)));cursor.ty=Math.max(0,Math.min(1,(e.clientY-box.top)/Math.max(1,height)))
     }
-    const leave=()=>{cursor.tx=.5;cursor.ty=.5}
+    const enter=()=>{hovered=true;if(hoverOnly)sync()}
+    const leave=()=>{cursor.tx=.5;cursor.ty=.5;hovered=false;if(hoverOnly)sync()}
+    const focus=()=>{focused=true;if(hoverOnly)sync()}
+    const blur=()=>{focused=false;if(hoverOnly)sync()}
     const ro=new ResizeObserver(resize);ro.observe(canvas);resize()
     const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.08});io.observe(canvas)
     motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync)
-    root?.addEventListener('pointermove',move);root?.addEventListener('pointerleave',leave)
-    return ()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect();motion.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync);root?.removeEventListener('pointermove',move);root?.removeEventListener('pointerleave',leave)}
-  },[variant])
+    root?.addEventListener('pointermove',move);root?.addEventListener('pointerenter',enter);root?.addEventListener('pointerleave',leave);root?.addEventListener('focusin',focus);root?.addEventListener('focusout',blur)
+    return ()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect();motion.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync);root?.removeEventListener('pointermove',move);root?.removeEventListener('pointerenter',enter);root?.removeEventListener('pointerleave',leave);root?.removeEventListener('focusin',focus);root?.removeEventListener('focusout',blur)}
+  },[variant,hoverOnly])
   return <canvas ref={ref} className={styles.universeCanvas} aria-hidden="true" data-atlas-scene={variant} />
 }

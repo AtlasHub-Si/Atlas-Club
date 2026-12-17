@@ -1,6 +1,8 @@
 'use client'
 
 import React from 'react'
+import { isAtlasLivingCampus } from '@components/AtlasLiving/LivingCampus'
+import AtlasResourceCover from '@components/AtlasLiving/AtlasResourceCover'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import { useOrg } from '@components/Contexts/OrgContext'
@@ -130,6 +132,8 @@ export function LibraryItemCard({ item, orgslug }: { item: any; orgslug: string 
     <>
       {type === 'media' ? (
         <MediaPreview resource={resource} orgUuid={org?.org_uuid} resourceUuid={item.resource_uuid} />
+      ) : isAtlasLivingCampus(orgslug) ? (
+        <AtlasResourceCover variant={type === 'communities' ? 0 : type === 'podcasts' ? 1 : type === 'playgrounds' ? 2 : 4} />
       ) : (
         <div className={`relative aspect-video flex items-center justify-center ${tone}`}>
           {/* eslint-disable-next-line react-hooks/static-components */}
@@ -171,3 +175,4 @@ export function LibraryItemCard({ item, orgslug }: { item: any; orgslug: string 
   if (href) return <Link href={href} className={BIG}>{body}</Link>
   return <div className={BIG}>{body}</div>
 }
+

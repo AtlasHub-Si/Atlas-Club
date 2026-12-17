@@ -1,5 +1,7 @@
 'use client'
 import { useOrg } from '@components/Contexts/OrgContext'
+import { isAtlasLivingCampus } from '@components/AtlasLiving/LivingCampus'
+import AtlasResourceCover from '@components/AtlasLiving/AtlasResourceCover'
 import AuthenticatedClientElement from '@components/Security/AuthenticatedClientElement'
 import ConfirmationModal from '@components/Objects/StyledElements/ConfirmationModal/ConfirmationModal'
 import Modal from '@components/Objects/StyledElements/Modal/Modal'
@@ -148,6 +150,7 @@ function CourseThumbnail({ course, orgslug, customLink, isDashboard = false, isS
     }
   }
 
+  const liveAtlasFallback = !isDashboard && isAtlasLivingCampus(orgslug) && !course.thumbnail_image
   const thumbnailImage = course.thumbnail_image
     ? getCourseThumbnailMediaDirectory(org?.org_uuid, course.course_uuid, course.thumbnail_image)
     : '/empty_thumbnail.png'
@@ -185,7 +188,7 @@ function CourseThumbnail({ course, orgslug, customLink, isDashboard = false, isS
 
       <Link prefetch={false} href={courseLink} onClick={handleCardOpen} className="block relative aspect-video overflow-hidden bg-gray-50">
         {/* Hidden img gives the browser a real resource hint so it can fetch the background-image early as an LCP candidate */}
-        {isPriority && (
+        {isPriority && !liveAtlasFallback && (
            
           <img
             src={thumbnailImage}
@@ -195,10 +198,10 @@ function CourseThumbnail({ course, orgslug, customLink, isDashboard = false, isS
             className="absolute w-0 h-0 opacity-0 pointer-events-none"
           />
         )}
-        <div
+        {liveAtlasFallback ? <AtlasResourceCover variant={3} fullHeight /> : <div
           className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
           style={{ backgroundImage: `url(${thumbnailImage})` }}
-        />
+        /> }
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300" />
         {isDashboard && (
           <div className="absolute bottom-2 start-2">
@@ -391,3 +394,4 @@ const AdminEditOptions = ({ course, orgSlug, deleteCourse, cloneCourse, exportCo
 }
 
 export default CourseThumbnail
+

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
 const sceneDir = new URL('../public/atlas/living-scene/', import.meta.url)
-const readScene = (name: string) => readFileSync(new URL(name, sceneDir), 'utf8')
+const readScene = (name) => readFileSync(new URL(name, sceneDir), 'utf8')
 
 describe('Atlas Living Campus asset integrity', () => {
   test('the upstream motor is the exact verified ISC artifact', () => {

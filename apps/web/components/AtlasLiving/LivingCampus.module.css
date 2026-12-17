@@ -88,7 +88,7 @@
 .clubBanner{border-radius:20px;overflow:hidden;border:1px solid #4f6a7d66;background:#07111f;margin:20px 0 36px}
 .clubBanner img{display:block;width:100%;height:auto}
 .sectionAtmosphere{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#091522 7%,#091522b2 55%,#0915221a),url('/atlas/living-media/hero-cosmos.webp') center/cover}
-@media(prefers-color-scheme:dark){.sectionHead h2{color:#f5f4ee}.sectionHead>div>p{color:#adbfcd}}
+
 @media(max-width:1000px){.heroCopy{max-width:55%}.heroScene{inset:0 0 0 45%}}
 @media(max-width:640px){.hero{min-height:0}.heroScene{position:relative;inset:auto;width:100%;height:340px}.hero:after{display:none}.heroCopy{max-width:100%;padding:24px;z-index:1;pointer-events:auto}.heroCopy h1{font-size:clamp(2.15rem,9vw,3.3rem)}.sectionHead{flex-direction:row;align-items:center}.portal,.portal:nth-child(1),.portal:nth-child(4){flex-basis:84%;min-height:240px}.portalText{margin-top:80px;padding-bottom:0}.railControls button{width:38px;height:38px}.diana{margin-top:18px}.clubBanner{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.portalPhoto{transition:none!important;transform:none!important}}
@@ -130,3 +130,11 @@
 .cardFrame:hover,.cardFrame:focus-within{transform:translateY(-2px);box-shadow:0 10px 28px #0e2a3f2a}
 @media(max-width:640px){.portalShell{flex-basis:84%;min-height:311px}.portal,.portal:nth-child(1),.portal:nth-child(4){min-height:310px}.universeVisual{height:190px}.portalText{padding:16px 51px 18px 17px}.portalText h3,.portal:first-child .portalText h3{font-size:21px}.arrow{right:13px;bottom:18px;width:32px;height:32px}.sectionBanner .sectionText{max-width:85%}.sectionAtmosphere .universeCanvas{width:55%;opacity:.55}}
 @media(prefers-reduced-motion:reduce){.heroCopy h1,.heroCopy .intro,.actions,.diana{animation:none!important}.portalShell,.portalPhoto,.arrow,.cardFrame{transition:none!important;transform:none!important}}
+/* Fallback artwork for Atlas-only resources. Authored images and media previews win. */
+.resourceCover{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;width:100%;background:radial-gradient(ellipse at 50% 40%,#16354b,#0b1928 55%,#08111d)}
+.resourceCover[data-fullheight="true"]{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.resourceCover[data-variant="1"]{background:radial-gradient(ellipse at 50% 42%,#17483c,#0c2527 58%,#081923)}
+.resourceCover[data-variant="2"]{background:radial-gradient(ellipse at 50% 42%,#392659,#171b36 58%,#101322)}
+.resourceCover[data-variant="3"]{background:radial-gradient(ellipse at 50% 40%,#453923,#231c23 48%,#101725)}
+.resourceCover[data-variant="4"]{background:radial-gradient(ellipse at 50% 40%,#194242,#10282b 55%,#091a23)}
+.resourceCover:before{position:absolute;content:"";inset:0;background:linear-gradient(#7cb4d00b 1px,transparent 1px),linear-gradient(90deg,#7cb4d00b 1px,transparent 1px);background-size:20px 20px;mask-image:radial-gradient(ellipse,#000,transparent 76%);pointer-events:none}
