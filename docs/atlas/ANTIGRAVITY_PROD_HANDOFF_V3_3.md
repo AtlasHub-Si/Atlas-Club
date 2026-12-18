@@ -3,6 +3,8 @@
 **Data:** 2026-12-18 | **Prioridade:** P0 | **Responsável proposto:** Antigravity (acesso autorizado à AtlasDesk-AWS).
 **Objetivo:** lançar a versão visual nativa LearnHouse no domínio oficial, preservando todos os dados e funcionalidades existentes. A execução tem autorização do owner para o rollout web, sujeita às gates abaixo. Não é uma autorização para reestruturar infraestrutura, executar migrações ou ativar novas ofertas.
 
+> **Pre-flight 2026-12-18:** a produção usa `default`, modo single-tenant. A release original abaixo é evidência histórica e NÃO deve ser publicada neste tenant sem a correção. Seguir [V3.3.1 — correção single/default](SINGLE_TENANT_DEFAULT_HOTFIX_V3_3_1.md), com SHA aprovado após CI e backup verificado; todas as restrições de preservação e smoke continuam válidas.
+
 ## 1. Versão imutável e evidências verificadas
 
 - Repo: https://github.com/AtlasHub-Si/Atlas-Club (branch main).

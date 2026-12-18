@@ -13,10 +13,18 @@ import AtlasMembership, { AtlasJoinAction } from './AtlasMembership'
 import AtlasGradientText from './AtlasGradientText'
 import { isAtlasBrandEnabled } from './membershipConfig'
 
-// Restrict this experience to the existing Atlas-branded build and the
-// documented Atlas organization. Other tenants and dashboard routes stay unchanged.
+// Restrict this experience to the named Atlas organization or its explicitly
+// opted-in single-tenant legacy default. Other tenants remain unchanged.
 export function isAtlasLivingCampus(orgslug: string) {
-  return isAtlasBrandEnabled(orgslug, getConfig('NEXT_PUBLIC_ATLAS_CLUBOS_BRAND', process.env.NEXT_PUBLIC_ATLAS_CLUBOS_BRAND ?? 'false'))
+  return isAtlasBrandEnabled(
+    orgslug,
+    getConfig('NEXT_PUBLIC_ATLAS_CLUBOS_BRAND', process.env.NEXT_PUBLIC_ATLAS_CLUBOS_BRAND ?? 'false'),
+    {
+      allowSingleTenantDefault: getConfig('NEXT_PUBLIC_ATLAS_CLUBOS_SINGLE_TENANT_DEFAULT'),
+      tenancy: getConfig('LEARNHOUSE_TENANCY'),
+      defaultOrg: getConfig('LEARNHOUSE_DEFAULT_ORG'),
+    },
+  )
 }
 
 type Copy = { eyebrow: string; lead: string; accent: string; text: string; explore: string; academy: string; portal: string; title: string; sub: string; library: string; librarySub: string; courses: string; coursesSub: string; pillars: readonly [string, string][] }
