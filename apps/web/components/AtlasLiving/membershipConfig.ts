@@ -44,7 +44,24 @@ export function atlasJoinIsInviteOnly(config: unknown): boolean {
   return mode === 'inviteOnly'
 }
 
-// A runtime brand flag must never activate Atlas on another tenant.
-export function isAtlasBrandEnabled(orgslug: string, flag: string): boolean {
-  return flag === 'true' && orgslug === 'atlas-club'
+type AtlasBrandTenant = {
+  allowSingleTenantDefault?: string
+  tenancy?: string
+  defaultOrg?: string
+}
+
+// Preserve the named Atlas tenant. The legacy "default" slug is allowed only
+// with a dedicated opt-in AND explicit single-tenant runtime configuration.
+// Never infer single-tenancy from a missing value or a client cookie.
+export function isAtlasBrandEnabled(
+  orgslug: string,
+  flag: string,
+  tenant: AtlasBrandTenant = {},
+): boolean {
+  if (flag !== 'true') return false
+  if (orgslug === 'atlas-club') return true
+  return orgslug === 'default'
+    && tenant.allowSingleTenantDefault === 'true'
+    && tenant.tenancy === 'single'
+    && tenant.defaultOrg === 'default'
 }
