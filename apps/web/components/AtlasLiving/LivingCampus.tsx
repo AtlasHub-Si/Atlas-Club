@@ -98,8 +98,8 @@ export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
   const destinations = [library, 'https://radar.atlashub.si', 'https://club.atlashub.si/projects/AEI-REPO-EXPLORER.html', academy, library, 'https://club.atlashub.si/projects/ATLAS-PROJECTS-HUB.html']
   return <div className={styles.campus} data-atlas-living="home">
     <section className={styles.hero} onPointerMove={pointerLight} onPointerLeave={resetLight} aria-label={c.eyebrow}>
-      <div className={styles.heroScene}>
-        <iframe className={styles.liveFrame} src="/atlas/living-scene/index.html" title="Atlas Living Core — interactive particles and luminous tubes" loading="eager" referrerPolicy="no-referrer" />
+      <div className={styles.heroScene} aria-hidden="true">
+        <AtlasUniverseScene variant={0} />
       </div>
       <div className={styles.heroCopy}><p className={styles.eyebrow}>{c.eyebrow}</p><h1>{c.lead}<em><AtlasGradientText className={styles.heroGradient} colors={['#f5e0b6','#d6b47e','#f8efd8','#9fc1cb']} animationSpeed={9} scale={2} yoyo direction="diagonal">{c.accent}</AtlasGradientText></em></h1><p className={styles.intro}>{c.text}</p><div className={styles.actions}><AtlasJoinAction orgslug={orgslug}/><Link className={styles.secondary} href={library}>{c.explore}<span aria-hidden="true">↗</span></Link><Link className={styles.secondary} href={academy}>{c.academy}</Link></div><a className={styles.portalLink} href="https://club.atlashub.si/entrar?tubes=1">{c.portal} <span aria-hidden="true">↗</span></a><div className={styles.diana}><Image src="/atlas/living-media/diana-avatar.webp" width={56} height={70} alt="Diana" unoptimized/><span><strong>Diana</strong><small>AtlasClub</small></span></div></div>
     </section>

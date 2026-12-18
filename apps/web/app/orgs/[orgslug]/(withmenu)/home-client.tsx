@@ -51,10 +51,18 @@ export default function HomeClient({ orgslug }: { orgslug: string }) {
     )
   }
 
+  if (isAtlasLivingCampus(orgslug)) {
+    return (
+      <div className="w-full">
+        {orgJsonLd && <JsonLd data={orgJsonLd} />}
+        <AtlasLivingHome orgslug={orgslug} />
+      </div>
+    )
+  }
+
   return (
     <div className="w-full">
       {orgJsonLd && <JsonLd data={orgJsonLd} />}
-      {isAtlasLivingCampus(orgslug) && <AtlasLivingHome orgslug={orgslug} />}
       {hasCustomLanding ? (
         <LandingCustom landing={landingConfig} orgslug={orgslug} />
       ) : (
