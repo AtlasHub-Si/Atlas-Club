@@ -39,3 +39,7 @@ See [AC-CLUB-PROD-001](ANTIGRAVITY_PROD_HANDOFF_V3_3.md) for the immutable code 
 ## V3.3.1 pre-flight correction (2026-12-18)
 
 The live instance is single-tenant with existing org slug `default`, not `atlas-club`. Do not modify the DB or change its slug. The original V3.3 build is historical evidence. See [single/default hotfix and continuation gates](SINGLE_TENANT_DEFAULT_HOTFIX_V3_3_1.md). The new exact code SHA must pass CI and be recorded before rolling out; pre-cutover backup is still mandatory.
+
+## Follow-up visual correction
+
+See [Living Campus V3.3.2](PRODUCTION_RELEASE_V3_3_2.md) for the embedded hero failure and duplicate legacy landing cleanup found in the live campus.
