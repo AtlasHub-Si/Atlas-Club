@@ -31,3 +31,7 @@ Date: 2026-12-17
 - After rollout, operator must record deployed code SHA/image ID/digest, web service health, environment/tenant verification (no credentials), smoke results, and rollback readiness. Report evidence, not just a successful build.
 
 Operational manuals: [agents](AGENTS_OPERATIONS.md) and [API playbook](AGENT_API_PLAYBOOK.md).
+
+## Antigravity execution handoff (2026-12-18)
+
+See [AC-CLUB-PROD-001](ANTIGRAVITY_PROD_HANDOFF_V3_3.md) for the immutable code SHA, confirmed 481 unit tests, split-stack deployment preflight, smoke gates, rollback and the post-deploy operator handoff. This documentation does not deploy any runtime.
