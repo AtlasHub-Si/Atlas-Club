@@ -32,3 +32,12 @@ Em vez de manter múltiplos sites isolados, todas as ofertas vivem sob o mesmo r
    ```bash
    python3 seed_campus.py --api-url https://club.atlashub.si/api/v1 --email admin@atlashub.si --password "SUA_SENHA"
    ```
+
+## Operação editorial e agentes — V3.3
+
+- [Manual de operação do Club](../../docs/atlas/AGENTS_OPERATIONS.md)
+- [Playbook de API e permissões dos agentes](../../docs/atlas/AGENT_API_PLAYBOOK.md)
+- [Contrato de membership, publicação e indexação](../../docs/atlas/MEMBERSHIP_AND_CONTENT.md)
+- [Release e procedimento seguro de produção](../../docs/atlas/PRODUCTION_RELEASE_V3_3.md)
+
+A arquitetura de ofertas e integrações acima é intenção de produto: a ativação de pagamentos, matrículas automáticas e grupos requer configuração e verificação no tenant; Premium permanece em preparação. Não executar o bootstrap ou a criação de um segundo stack sobre uma instalação existente, nem passar senhas reais na linha de comando (histórico/processos). Usar o procedimento de release, credenciais injetadas por secret store e um operador autorizado.

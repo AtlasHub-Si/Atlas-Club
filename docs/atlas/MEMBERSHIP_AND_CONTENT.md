@@ -150,3 +150,7 @@ Next increment:
 - Production CI green, backup and rollback verified; no merge or deployment
   without review. No billing activation, DB migration or live configuration
   changes are made in this V3.2 entry-point increment.
+
+## 7. Operational handoff (V3.3)
+
+See [AtlasClub agents operations manual](AGENTS_OPERATIONS.md) and [API integration playbook](AGENT_API_PLAYBOOK.md). The submission schema is an editorial queue contract, not a new LearnHouse database model. It does not create permissions, agents or production automation.

@@ -1,0 +1,23 @@
+{
+  "editorial_id": "ac-demo-curation-001",
+  "revision": 1,
+  "organization": "atlas-club",
+  "universe": "curation",
+  "type": "guide",
+  "title": "Exemplo editorial interno — não publicar",
+  "summary": "Ficha de demonstração para validar a fila, sem conteúdo real nem dados de membro.",
+  "language": "pt",
+  "tags": [
+    "exemplo",
+    "curadoria"
+  ],
+  "author_credit": "AtlasClub (exemplo interno)",
+  "sources": [],
+  "rights": {
+    "basis": "pending",
+    "evidence_ref": "demo:confirmar-direitos"
+  },
+  "access": "editorial-private",
+  "state": "draft",
+  "preview_text": "Exemplo fictício. Esta ficha não constitui uma aprovação editorial."
+}

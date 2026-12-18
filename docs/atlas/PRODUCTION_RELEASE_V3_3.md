@@ -20,3 +20,14 @@ Date: 2026-12-17
 4. Update only the existing AtlasClub web service, leaving DB, API, Redis, collab and other containers unchanged. Use verified live configuration (existing environment binding and service names). Ensure old image retained. If a smoke test fails, return to prior image/config.
 5. Validate production curl status and browser at desktop/mobile: home, join/signup/login, Library, Academy, public content links, official social links, reduced motion, GPU and no-WebGL fallback. Verify authenticated membership/email/access separately without exposing PII. Verify the active deployed SHA, not just public URL response.
 6. Do not mark production live until server access and post-deploy smoke are actually confirmed. Do not enable Premium checkout or new member-data exports.
+
+## Evidence of image publication (2026-12-17)
+
+- Code SHA: `a7e1f1bfaacf46e2fc253e56c2419fe47fd6251c`.
+- [Build Community Images run 50176640115](https://github.com/AtlasHub-Si/Atlas-Club/actions/runs/50176640115): success, including separate web/API/collab build checks and multi-platform manifest.
+- All-in-one image: `ghcr.io/atlashub-si/atlas-clubos:main-a7e1f1b`; published manifest digest `sha256:b5fc7c7e5bafc361bd363a0c94bff4562bd677ec83b56ba37d0d99e55ffd2726` (manifest job log). This is not necessarily the image of the live standalone web service. Do not deploy the combined image into a split-stack web container; inspect the actual service and follow steps above.
+- [Notify Infrastructure run 50176640244](https://github.com/AtlasHub-Si/Atlas-Club/actions/runs/50176640244): workflow success; repository dispatch was skipped, so this does not establish an EC2 rollout.
+- Production runtime verification and deployment on AtlasDesk-AWS: pending authorized server access. AWS connector authentication required. No production service has been changed by the documentation commit.
+- After rollout, operator must record deployed code SHA/image ID/digest, web service health, environment/tenant verification (no credentials), smoke results, and rollback readiness. Report evidence, not just a successful build.
+
+Operational manuals: [agents](AGENTS_OPERATIONS.md) and [API playbook](AGENT_API_PLAYBOOK.md).

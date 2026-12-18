@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AtlasClub editorial submission v1",
+  "description": "Private editorial queue contract, not a LearnHouse REST payload or production database schema. Approval is verified by executor separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "editorial_id",
+    "revision",
+    "organization",
+    "universe",
+    "type",
+    "title",
+    "summary",
+    "language",
+    "tags",
+    "author_credit",
+    "sources",
+    "rights",
+    "access",
+    "state"
+  ],
+  "properties": {
+    "editorial_id": {
+      "type": "string",
+      "pattern": "^ac-[a-z0-9][a-z0-9-]{5,78}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "organization": {
+      "const": "atlas-club"
+    },
+    "universe": {
+      "enum": [
+        "agentic-si",
+        "radar",
+        "engineering",
+        "academy",
+        "curation",
+        "projects"
+      ]
+    },
+    "type": {
+      "enum": [
+        "article",
+        "selection",
+        "guide",
+        "pdf",
+        "video",
+        "template",
+        "course",
+        "podcast",
+        "community-post",
+        "external-link",
+        "project"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 180
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1000
+    },
+    "language": {
+      "enum": [
+        "pt",
+        "en",
+        "fr",
+        "es"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "author_credit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "url",
+          "accessed_on"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "accessed_on": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "evidence_ref"
+      ],
+      "properties": {
+        "basis": {
+          "enum": [
+            "atlas-owned",
+            "open-license",
+            "permission-confirmed",
+            "link-only",
+            "pending"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "evidence_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    },
+    "access": {
+      "enum": [
+        "public",
+        "free-member",
+        "premium-future",
+        "editorial-private"
+      ]
+    },
+    "state": {
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "published",
+        "archived",
+        "rejected",
+        "failed"
+      ]
+    },
+    "preview_text": {
+      "type": "string",
+      "maxLength": 6000
+    },
+    "private_asset_ref": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Private resolver reference only, never a storage URL or secret"
+    },
+    "asset_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "native_resource_uuid": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://club\\.atlashub\\.si/[^\\s#]*$"
+    },
+    "approval_ref": {
+      "type": "string",
+      "maxLength": 150,
+      "description": "Reference to external verified approval; never self-authorizes execution"
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "approved",
+              "published"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "approval_ref"
+        ],
+        "properties": {
+          "rights": {
+            "properties": {
+              "basis": {
+                "not": {
+                  "const": "pending"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "published"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "native_resource_uuid",
+          "canonical_url",
+          "verified_at"
+        ],
+        "properties": {
+          "access": {
+            "not": {
+              "enum": [
+                "premium-future",
+                "editorial-private"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "private_asset_ref"
+        ]
+      },
+      "then": {
+        "required": [
+          "asset_sha256"
+        ]
+      }
+    }
+  ]
+}
