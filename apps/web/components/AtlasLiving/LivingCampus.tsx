@@ -116,7 +116,6 @@ export function AtlasLivingHome({ orgslug }: { orgslug: string }) {
         </AtlasGlareHover>)}</div>
     </section>
     <AtlasMembership orgslug={orgslug}/>
-    <div className={styles.clubBanner}><Image src="/atlas/living-media/banner.webp" width={1640} height={624} alt="AtlasClub — Quem tem, partilha. Quem precisa, pergunta." sizes="100vw" unoptimized /></div>
   </div>
 }
 
