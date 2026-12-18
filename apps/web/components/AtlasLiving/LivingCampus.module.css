@@ -84,12 +84,11 @@
 .portal:hover .portalPhoto{transform:scale(1.06)}
 .portal:after{background:linear-gradient(0deg,#07111feb 8%,#0a192bba 42%,#06111d15 85%)}
 .portalArt{background:url('/atlas/living-media/hero-cosmos.webp') center/cover}
-.clubBanner{border-radius:20px;overflow:hidden;border:1px solid #4f6a7d66;background:#07111f;margin:20px 0 36px}
-.clubBanner img{display:block;width:100%;height:auto}
+
 .sectionAtmosphere{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#091522 7%,#091522b2 55%,#0915221a),url('/atlas/living-media/hero-cosmos.webp') center/cover}
 
 @media(max-width:1000px){.heroCopy{max-width:55%}.heroScene{inset:0 0 0 45%}}
-@media(max-width:640px){.hero{min-height:0}.heroScene{position:relative;inset:auto;width:100%;height:340px}.hero:after{display:none}.heroCopy{max-width:100%;padding:24px;z-index:1;pointer-events:auto}.heroCopy h1{font-size:clamp(2.15rem,9vw,3.3rem)}.sectionHead{flex-direction:row;align-items:center}.portal,.portal:nth-child(1),.portal:nth-child(4){flex-basis:84%;min-height:240px}.portalText{margin-top:80px;padding-bottom:0}.railControls button{width:38px;height:38px}.diana{margin-top:18px}.clubBanner{border-radius:12px}}
+@media(max-width:640px){.hero{min-height:0}.heroScene{position:relative;inset:auto;width:100%;height:340px}.hero:after{display:none}.heroCopy{max-width:100%;padding:24px;z-index:1;pointer-events:auto}.heroCopy h1{font-size:clamp(2.15rem,9vw,3.3rem)}.sectionHead{flex-direction:row;align-items:center}.portal,.portal:nth-child(1),.portal:nth-child(4){flex-basis:84%;min-height:240px}.portalText{margin-top:80px;padding-bottom:0}.railControls button{width:38px;height:38px}.diana{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.portalPhoto{transition:none!important;transform:none!important}}
 
 /* V3: editorial gallery. Motion is isolated from the resource links and titles. */
